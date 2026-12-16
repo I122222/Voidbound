@@ -123,7 +123,7 @@ export const EnemyVisual: React.FC<{ enemy: EnemyInstance }> = ({ enemy }) => {
         }}
       >
         <img
-          src={enemy.imagePath}
+          src={`${import.meta.env.BASE_URL}${enemy.imagePath.replace(/^\//, '')}`}
           alt={enemy.name}
           referrerPolicy="no-referrer"
           className="w-full h-full object-contain mix-blend-lighten"
