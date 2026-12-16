@@ -1,0 +1,656 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #0b0a10;
+    color: #ede8df;
+    font-family: var(--font-sans);
+  }
+}
+
+@keyframes floatDamage {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.72);
+  }
+  20% {
+    opacity: 1;
+    transform: translate3d(0, -14px, 0) scale(1.18);
+  }
+  78% {
+    opacity: 1;
+    transform: translate3d(0, -44px, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -62px, 0) scale(0.92);
+  }
+}
+
+@keyframes cardLaunch {
+  0% {
+    opacity: 0.98;
+    transform: translate3d(0, 0, 0) scale(1.08) rotate(0deg);
+  }
+  32% {
+    opacity: 1;
+    transform: translate3d(calc(var(--fly-x, 180px) * 0.3), calc(var(--fly-y, -160px) * 0.35 - 22px), 0)
+      scale(1.16) rotate(6deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--fly-x, 360px), var(--fly-y, -260px), 0) scale(0.42) rotate(14deg);
+  }
+}
+
+@keyframes playerLungeSlash {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  34% {
+    transform: translate3d(54px, -9px, 0) scale(1.09) rotate(6deg);
+    animation-timing-function: ease-in;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes playerHeavyCleave {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  24% {
+    transform: translate3d(-20px, 4px, 0) scale(0.94) rotate(-7deg);
+  }
+  52% {
+    transform: translate3d(70px, -13px, 0) scale(1.14) rotate(9deg);
+    animation-timing-function: ease-in;
+  }
+  68% {
+    transform: translate3d(66px, -11px, 0) scale(1.12) rotate(8deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes playerWardSlam {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  36% {
+    transform: translate3d(38px, -2px, 0) scale(1.08);
+    animation-timing-function: ease-in;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes playerCastSpell {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  36% {
+    transform: translate3d(26px, -11px, 0) scale(1.08);
+    animation-timing-function: ease-in;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes playerRecoilRed {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  22% {
+    transform: translate3d(-32px, 4px, 0) scale(0.93) rotate(-5deg);
+    filter: brightness(2) drop-shadow(0 0 20px rgba(255, 65, 90, 0.9));
+    animation-timing-function: ease-in;
+  }
+  48% {
+    transform: translate3d(-18px, 2px, 0) scale(0.96) rotate(-2deg);
+    filter: brightness(1.4);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    filter: brightness(1);
+  }
+}
+
+@keyframes playerShieldBrace {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  32% {
+    transform: translate3d(-14px, 0, 0) scale(1.06);
+    filter: brightness(1.7) drop-shadow(0 0 18px rgba(140, 194, 255, 0.95));
+    animation-timing-function: ease-in;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes enemyRecoil {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  24% {
+    transform: translate3d(34px, -5px, 0) scale(0.92) rotate(5deg);
+    filter: brightness(2.6) drop-shadow(0 0 18px rgba(255, 255, 255, 0.85));
+    animation-timing-function: ease-in;
+  }
+  52% {
+    transform: translate3d(20px, -2px, 0) scale(0.96) rotate(2deg);
+    filter: brightness(1.4);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    filter: brightness(1);
+  }
+}
+
+@keyframes enemyRecoilHeavy {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  18% {
+    transform: translate3d(48px, -8px, 0) scale(0.88) rotate(8deg);
+    filter: brightness(3) drop-shadow(0 0 24px rgba(255, 235, 190, 0.95));
+  }
+  38% {
+    /* Subtle hit-stop peak hold */
+    transform: translate3d(48px, -8px, 0) scale(0.88) rotate(8deg);
+    filter: brightness(2.2);
+    animation-timing-function: ease-in;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    filter: brightness(1);
+  }
+}
+
+@keyframes enemyLunge {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  22% {
+    transform: translate3d(14px, -4px, 0) scale(1.04) rotate(2deg);
+  }
+  44% {
+    transform: translate3d(-46px, -6px, 0) scale(1.1) rotate(-4deg);
+    animation-timing-function: ease-in;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes enemyHeavyWindup {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    filter: brightness(1);
+  }
+  30% {
+    transform: translate3d(24px, -10px, 0) scale(1.12) rotate(4deg);
+    filter: brightness(1.7) drop-shadow(0 0 24px rgba(245, 130, 68, 0.85));
+  }
+  58% {
+    transform: translate3d(-62px, 4px, 0) scale(1.16) rotate(-6deg);
+    filter: brightness(1.35);
+    animation-timing-function: ease-in;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    filter: brightness(1);
+  }
+}
+
+@keyframes enemyBossCataclysm {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    filter: brightness(1);
+  }
+  32% {
+    transform: translate3d(28px, -16px, 0) scale(1.18) rotate(5deg);
+    filter: brightness(2) drop-shadow(0 0 34px rgba(235, 68, 102, 0.95));
+  }
+  58% {
+    transform: translate3d(-72px, 4px, 0) scale(1.22) rotate(-7deg);
+    filter: brightness(1.5) drop-shadow(0 0 28px rgba(245, 194, 107, 0.9));
+    animation-timing-function: ease-in;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    filter: brightness(1);
+  }
+}
+
+@keyframes hitFlashOverlay {
+  0% {
+    opacity: 0.95;
+    transform: scale(1.06);
+  }
+  65% {
+    opacity: 0.72;
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@keyframes bossVignetteFlash {
+  0% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes summonEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.32);
+    filter: brightness(2.4) hue-rotate(20deg);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(0, -4px, 0) scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes chargingPulse {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes arenaShake {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  20% {
+    transform: translate3d(-8px, 4px, 0);
+  }
+  45% {
+    transform: translate3d(8px, -4px, 0);
+  }
+  70% {
+    transform: translate3d(-4px, -3px, 0);
+  }
+}
+
+@keyframes arenaShakeHeavy {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  14% {
+    transform: translate3d(-15px, 8px, 0);
+  }
+  30% {
+    transform: translate3d(14px, -8px, 0);
+  }
+  48% {
+    transform: translate3d(-11px, -6px, 0);
+  }
+  66% {
+    transform: translate3d(9px, 5px, 0);
+  }
+  84% {
+    transform: translate3d(-4px, 3px, 0);
+  }
+}
+
+@keyframes idleBreath {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+@keyframes vfxProjectile {
+  0% {
+    opacity: 0.35;
+    transform: translate3d(0, 0, 0) scale(0.75);
+  }
+  18% {
+    opacity: 1;
+    transform: translate3d(calc(var(--dx, 260px) * 0.18), calc(var(--dy, 0px) * 0.18), 0) scale(1.22);
+  }
+  86% {
+    opacity: 1;
+    transform: translate3d(calc(var(--dx, 260px) * 0.94), calc(var(--dy, 0px) * 0.94), 0) scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dx, 260px), var(--dy, 0px), 0) scale(0.5);
+  }
+}
+
+@keyframes vfxSlashArc {
+  0% {
+    opacity: 0;
+    transform: scale(0.6) rotate(-18deg);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1.1) rotate(5deg);
+  }
+  75% {
+    opacity: 0.9;
+    transform: scale(1.22) rotate(11deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.32) rotate(16deg);
+  }
+}
+
+@keyframes vfxImpactStar {
+  0% {
+    opacity: 0.2;
+    transform: translate(-50%, -50%) scale(0.35) rotate(0deg);
+  }
+  30% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.25) rotate(22deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.55) rotate(48deg);
+  }
+}
+
+@keyframes vfxRingExpand {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.25);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.95);
+  }
+}
+
+@keyframes vfxParticle {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1.15);
+  }
+  65% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--px, 56px), var(--py, -56px), 0) scale(0.2);
+  }
+}
+
+@keyframes vfxRiseUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.72);
+  }
+  25% {
+    opacity: 1;
+    transform: translate3d(var(--drift-x, 4px), -10px, 0) scale(1.16);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--drift-x, 4px) * 1.7), -54px, 0) scale(0.82);
+  }
+}
+
+@keyframes vfxDropDown {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -22px, 0) scale(0.82);
+  }
+  28% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1.18);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.9);
+  }
+}
+
+@keyframes vfxShieldFlash {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.65);
+  }
+  28% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.18);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.42);
+  }
+}
+
+@keyframes vfxSpinStars {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(0deg) scale(0.65);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(70deg) scale(1.12);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(320deg) scale(0.9);
+  }
+}
+
+@keyframes vfxAfterimage {
+  0% {
+    opacity: 0.85;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(56px, -6px, 0) scale(1.1);
+  }
+}
+
+.animate-float-damage {
+  animation: floatDamage 0.96s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-card-launch {
+  animation: cardLaunch 0.29s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-player-lunge-slash {
+  animation: playerLungeSlash 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-player-heavy-cleave {
+  animation: playerHeavyCleave 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-player-ward-slam {
+  animation: playerWardSlam 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-player-cast-spell {
+  animation: playerCastSpell 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-player-recoil-red {
+  animation: playerRecoilRed 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-player-shield-brace {
+  animation: playerShieldBrace 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-enemy-recoil {
+  animation: enemyRecoil 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-enemy-recoil-heavy {
+  animation: enemyRecoilHeavy 0.44s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-enemy-lunge {
+  animation: enemyLunge 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-enemy-heavy-windup {
+  animation: enemyHeavyWindup 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-enemy-boss-cataclysm {
+  animation: enemyBossCataclysm 0.56s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-hit-flash-overlay {
+  animation: hitFlashOverlay 0.14s ease-out forwards;
+}
+
+.animate-boss-vignette {
+  animation: bossVignetteFlash 0.54s ease-out forwards;
+}
+
+.animate-summon-enter {
+  animation: summonEnter 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-charging-pulse {
+  animation: chargingPulse 1.4s ease-in-out infinite;
+}
+
+.animate-arena-shake {
+  animation: arenaShake 0.3s ease-out;
+}
+
+.animate-arena-shake-heavy {
+  animation: arenaShakeHeavy 0.44s ease-out;
+}
+
+.animate-idle-breath {
+  animation: idleBreath 3.6s ease-in-out infinite;
+}
+
+.animate-vfx-projectile {
+  animation: vfxProjectile 0.31s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-vfx-slash-arc {
+  animation: vfxSlashArc 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-vfx-impact-star {
+  animation: vfxImpactStar 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-vfx-ring {
+  animation: vfxRingExpand 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-vfx-particle {
+  animation: vfxParticle 0.46s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-vfx-rise {
+  animation: vfxRiseUp 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-vfx-drop {
+  animation: vfxDropDown 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-vfx-shield {
+  animation: vfxShieldFlash 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-vfx-spin-stars {
+  animation: vfxSpinStars 0.74s ease-out forwards;
+}
+
+.animate-vfx-afterimage {
+  animation: vfxAfterimage 0.3s ease-out forwards;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+body[data-reduced-effects="true"] .animate-arena-shake,
+body[data-reduced-effects="true"] .animate-arena-shake-heavy,
+body[data-reduced-effects="true"] .animate-charging-pulse,
+body[data-reduced-effects="true"] .animate-idle-breath {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-idle-breath,
+  .animate-arena-shake,
+  .animate-arena-shake-heavy,
+  .animate-charging-pulse,
+  .animate-enemy-lunge,
+  .animate-enemy-heavy-windup,
+  .animate-enemy-boss-cataclysm,
+  .animate-enemy-recoil,
+  .animate-enemy-recoil-heavy {
+    animation: none !important;
+  }
+}
+
+/* Custom dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #12101a;
+}
+::-webkit-scrollbar-thumb {
+  background: #2f2a3d;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #463e5c;
+}

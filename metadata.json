@@ -1,0 +1,6 @@
+{
+  "name": "Voidbound",
+  "description": "A dark-fantasy 2D roguelike deckbuilder web game with tactical turn-based card combat, procedural branching paths, and original foes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
